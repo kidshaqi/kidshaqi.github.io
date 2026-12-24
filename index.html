@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#93c5fd">
+    <meta
+      name="description"
+      content="Portofolio Haqki Riki Ramadhan — mahasiswa Sistem Informasi, web developer, dan IT support enthusiast."
+    >
+    <title>Haqki Riki Ramadhan — haqkiriki.dev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --sky-bright: #93c5fd;
+        --sky-soft: #cbeaff;
+        --sky-transition: #b9d5ec;
+        --sky-pale: #dce9f5;
+        --sky-muted: #8ba3b8;
+        --storm-muted: #475569;
+        --slate-cloud: #334155;
+        --slate-deep: #1e293b;
+        --storm-deep: #0f172a;
+        --night: #020617;
+        --electric: #38bdf8;
+        --lightning: #facc15;
+        --ink-sky: #102a43;
+        --ink-night: #f8fafc;
+        --font-body: "Plus Jakarta Sans", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        --ease-premium: cubic-bezier(0.4, 0, 0.2, 1);
+        --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+        --space-section: clamp(5rem, 11vw, 10rem);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 1.5rem;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        overflow-x: clip;
+        background: var(--night);
+        color: var(--ink-night);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--lightning);
+        outline-offset: 4px;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        letter-spacing: 0.04em;
+      }
+
+      .sky-canvas {
+        position: relative;
+        isolation: isolate;
+        overflow-x: hidden;
+        overflow-y: clip;
+        background: linear-gradient(
+          180deg,
+          var(--sky-bright) 0%,
+          var(--sky-soft) 7%,
+          var(--sky-transition) 16%,
+          var(--sky-pale) 29%,
+          var(--sky-muted) 33%,
+          var(--storm-muted) 42%,
+          var(--slate-cloud) 58%,
+          var(--slate-deep) 72%,
+          var(--storm-deep) 85%,
+          var(--night) 100%
+        );
+      }
+
+      .content-wrap {
+        width: min(100% - 3rem, 76rem);
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 20;
+        color: var(--ink-sky);
+      }
+
+      .site-header a {
+        min-height: 44px;
+      }
+
+      .brand-mark {
+        font-size: 0.9rem;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+      }
+
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        padding-inline: 0.65rem;
+        color: #17364e;
+        font-size: 0.78rem;
+        font-weight: 700;
+        transition: color 180ms var(--ease-premium);
+      }
+
+      .nav-link:hover {
+        color: #020617;
+      }
+
+      .hero {
+        position: relative;
+        min-height: min(900px, 100svh);
+        padding-block: 2rem 5rem;
+        color: var(--ink-sky);
+      }
+
+      .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 6rem);
+        min-height: calc(min(900px, 100svh) - 7rem);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 5;
+        width: 100%;
+        max-width: 43rem;
+        padding-block: 2rem;
+      }
+
+      .hero h1 {
+        max-width: 10ch;
+        margin-block: 1.5rem 1.25rem;
+        font-size: clamp(3.5rem, 7vw, 7.5rem);
+        font-weight: 800;
+        letter-spacing: -0.09em;
+        line-height: 0.93;
+      }
+
+      .hero h1 span {
+        color: #1f4d70;
+      }
+
+      .hero-role {
+        max-width: 35rem;
+        color: #163d5a;
+        font-size: clamp(1.05rem, 2vw, 1.4rem);
+        font-weight: 600;
+        line-height: 1.55;
+      }
+
+      .hero-bio {
+        max-width: 36rem;
+        margin-top: 1rem;
+        color: #17364e;
+        font-size: 0.98rem;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 2rem;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 2rem;
+      }
+
+      .action-link {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.65rem 1.1rem;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        transition:
+          transform 220ms var(--ease-enter),
+          background-color 220ms var(--ease-premium),
+          color 220ms var(--ease-premium);
+      }
+
+      .action-link:hover {
+        transform: translateY(-2px);
+      }
+
+      .action-primary {
+        border-color: #123954;
+        background: #123954;
+        color: #fff;
+      }
+
+      .action-primary:hover {
+        background: #08283f;
+      }
+
+      .action-secondary:hover {
+        background: rgb(255 255 255 / 28%);
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: min(42rem, 78vh);
+        place-items: center;
+        isolation: isolate;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .hero-cloud {
+        position: absolute;
+        z-index: 1;
+        top: -8%;
+        right: -28%;
+        width: min(145%, 900px);
+        max-width: none;
+        opacity: 0.9;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .cloud-fluffy {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 26px 35px rgb(34 79 116 / 12%));
+        transform: translate3d(0, var(--parallax-y, 0), 0);
+        animation: cloud-drift 28s ease-in-out infinite;
+      }
+
+      .portrait-frame {
+        position: relative;
+        z-index: 20;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 36%);
+        background: rgb(255 255 255 / 12%);
+        box-shadow: 0 28px 80px rgb(20 49 75 / 26%);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .portrait-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 27%;
+      }
+
+      .portrait-caption {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 2rem 1rem 1rem;
+        background: linear-gradient(transparent, rgb(2 6 23 / 82%));
+        color: #fff;
+        font-size: 0.68rem;
+      }
+
+      .portrait-caption .mono {
+        font-size: 0.62rem;
+        font-weight: 600;
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 3rem;
+        color: #244b68;
+        font-size: 0.78rem;
+      }
+
+      .hero-note span:last-child {
+        width: 2.4rem;
+        height: 1px;
+        background: currentColor;
+      }
+
+      .section {
+        position: relative;
+        z-index: 2;
+        padding-block: var(--space-section);
+      }
+
+      .section-label {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .section-label .number {
+        opacity: 0.72;
+      }
+
+      .section-label .rule {
+        width: 2.5rem;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.6;
+      }
+
+      .section-title {
+        max-width: 15ch;
+        margin: 0;
+        font-size: clamp(2.4rem, 6vw, 5rem);
+        font-weight: 700;
+        letter-spacing: -0.075em;
+        line-height: 1.05;
+      }
+
+      .about-zone {
+        z-index: 3;
+        padding-bottom: calc(var(--space-section) + 5rem);
+        color: var(--ink-sky);
+      }
+
+      .about-grid {
+        display: grid;
+        gap: clamp(2rem, 8vw, 8rem);
+      }
+
+      .about-copy {
+        max-width: 43rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgb(16 42 67 / 42%);
+        font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+      }
+
+      .about-copy p {
+        margin-block: 0 1.25rem;
+      }
+
+      .about-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 2rem;
+      }
+
+      .micro-badge {
+        display: inline-flex;
+        min-height: 36px;
+        align-items: center;
+        padding: 0.35rem 0.7rem;
+        border: 1px solid rgb(16 42 67 / 35%);
+        border-radius: 999px;
+        color: #102a43;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .cloud-bank-transition {
+        position: absolute;
+        z-index: 4;
+        right: -7%;
+        bottom: -7rem;
+        width: min(110vw, 1100px);
+        height: auto;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .projects-zone {
+        z-index: 2;
+        padding-top: calc(var(--space-section) + 2rem);
+        color: #f8fafc;
+      }
+
+      .storm-edge {
+        position: absolute;
+        z-index: -1;
+        top: 12%;
+        right: -18%;
+        width: min(72vw, 880px);
+        opacity: 0.19;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .project-intro {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-bottom: clamp(2.5rem, 6vw, 5rem);
+      }
+
+      .project-intro p {
+        max-width: 27rem;
+        margin: 0;
+        color: #e2e8f0;
+      }
+
+      .project-list {
+        border-top: 1px solid rgb(226 232 240 / 36%);
+      }
+
+      .project-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        padding-block: 1.6rem;
+        border-bottom: 1px solid rgb(226 232 240 / 30%);
+      }
+
+      .project-details {
+        display: grid;
+        align-content: start;
+        gap: 0.75rem;
+        min-width: 0;
+      }
+
+      .project-index {
+        color: #bae6fd;
+        font-size: 0.75rem;
+      }
+
+      .project-row h3 {
+        margin: 0;
+        font-size: clamp(1.25rem, 2.5vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -0.05em;
+        line-height: 1.25;
+      }
+
+      .project-row p {
+        max-width: 37rem;
+        margin: 0.5rem 0 0;
+        color: #e2e8f0;
+        font-size: 0.94rem;
+      }
+
+      .project-gallery-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-width: 0;
+      }
+
+      .project-gallery {
+        flex: 1;
+        min-width: 0;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-inline: contain;
+        scrollbar-color: rgb(186 230 253 / 58%) rgb(148 163 184 / 16%);
+        scrollbar-width: thin;
+      }
+
+      .project-gallery::-webkit-scrollbar {
+        height: 6px;
+      }
+
+      .project-gallery::-webkit-scrollbar-track {
+        border-radius: 999px;
+        background: rgb(148 163 184 / 16%);
+      }
+
+      .project-gallery::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: rgb(186 230 253 / 58%);
+      }
+
+      .project-gallery:focus-visible {
+        outline: 3px solid var(--lightning);
+        outline-offset: 4px;
+      }
+
+      .project-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .gallery-controls {
+        display: flex;
+        flex-shrink: 0;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .gallery-arrow {
+        display: grid;
+        width: 44px;
+        min-height: 44px;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 24%);
+        border-radius: 0.75rem;
+        background: rgb(15 23 42 / 35%);
+        color: #f8fafc;
+        font-size: 1.25rem;
+        line-height: 1;
+        backdrop-filter: blur(12px);
+        transition:
+          background-color 180ms ease-out,
+          border-color 180ms ease-out,
+          opacity 180ms ease-out;
+      }
+
+      .gallery-arrow:hover:not(:disabled) {
+        border-color: rgb(250 204 21 / 68%);
+        background: rgb(15 23 42 / 75%);
+      }
+
+      .gallery-arrow:disabled {
+        cursor: not-allowed;
+        opacity: 0.38;
+      }
+
+      .gallery-arrow:focus-visible {
+        outline: 3px solid var(--lightning);
+        outline-offset: 3px;
+      }
+
+      .gallery-hint {
+        margin: 0.15rem 0 0;
+        color: #e2e8f0;
+        font-size: 0.7rem;
+      }
+
+      .status-badge {
+        display: inline-flex;
+        min-height: 32px;
+        align-items: center;
+        padding: 0.25rem 0.65rem;
+        border: 1px solid rgb(186 230 253 / 58%);
+        border-radius: 999px;
+        color: #f0f9ff;
+        font-size: 0.68rem;
+        font-weight: 600;
+      }
+
+      .tech-label {
+        color: #cbd5e1;
+        font-size: 0.7rem;
+      }
+
+      .skills-zone {
+        z-index: 1;
+        overflow: hidden;
+        color: #f8fafc;
+      }
+
+      .storm-veil {
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        right: -13%;
+        width: min(100vw, 1200px);
+        opacity: 0.4;
+        filter: brightness(0.75);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .skills-layout {
+        display: grid;
+        gap: clamp(3rem, 9vw, 8rem);
+        margin-top: 3rem;
+      }
+
+      .skills-block h3,
+      .certifications-block h3 {
+        margin: 0 0 1rem;
+        color: #bae6fd;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        max-width: 42rem;
+      }
+
+      .skill-list .micro-badge {
+        min-height: 44px;
+        border-color: rgb(186 230 253 / 50%);
+        color: #f8fafc;
+        font-size: 0.82rem;
+        transition:
+          transform 200ms var(--ease-enter),
+          background-color 200ms var(--ease-premium);
+      }
+
+      .skill-list .micro-badge:hover {
+        transform: translateY(-2px);
+        background: rgb(56 189 248 / 13%);
+      }
+
+      .cert-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .cert-list li {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-block: 1.15rem;
+        border-top: 1px solid rgb(226 232 240 / 27%);
+      }
+
+      .cert-list li:last-child {
+        border-bottom: 1px solid rgb(226 232 240 / 27%);
+      }
+
+      .cert-name {
+        font-weight: 700;
+      }
+
+      .cert-detail {
+        color: #e2e8f0;
+        font-size: 0.82rem;
+      }
+
+      .cert-state {
+        color: #bae6fd;
+        font-size: 0.74rem;
+      }
+
+      .contact-zone {
+        min-height: 80vh;
+        padding-bottom: 3rem;
+        color: #f8fafc;
+      }
+
+      .contact-inner {
+        position: relative;
+        z-index: 2;
+      }
+
+      .contact-title {
+        max-width: 12ch;
+      }
+
+      .contact-copy {
+        max-width: 40rem;
+        margin-block: 1.5rem 2rem;
+        color: #e2e8f0;
+        font-size: clamp(1rem, 1.5vw, 1.18rem);
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .contact-cta {
+        display: inline-flex;
+        min-height: 52px;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        border: 1px solid var(--lightning);
+        border-radius: 999px;
+        background: var(--lightning);
+        color: #172033;
+        font-size: 0.92rem;
+        font-weight: 800;
+        transition:
+          transform 220ms var(--ease-enter),
+          background-color 220ms var(--ease-premium);
+      }
+
+      .contact-cta-secondary {
+        border-color: var(--electric);
+        background: rgb(56 189 248 / 12%);
+        color: #e0f2fe;
+      }
+
+      .contact-cta:hover {
+        transform: translateY(-2px);
+        background: #fde047;
+      }
+
+      .contact-cta-secondary:hover {
+        background: rgb(56 189 248 / 25%);
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.25rem;
+        margin-top: 3rem;
+        padding-block: 1.5rem;
+        border-top: 1px solid rgb(226 232 240 / 27%);
+      }
+
+      .contact-links a,
+      .contact-placeholder {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        color: #bae6fd;
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+
+      .contact-links a:hover {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+
+      .contact-placeholder {
+        color: #e2e8f0;
+      }
+
+      .cv-status {
+        max-width: 34rem;
+        margin-top: 3rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid rgb(226 232 240 / 27%);
+        color: #e2e8f0;
+        font-size: 0.82rem;
+      }
+
+      .cv-status strong {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: #f8fafc;
+      }
+
+      .lightning-scene {
+        position: absolute;
+        z-index: 1;
+        top: 4%;
+        right: -5%;
+        width: min(58vw, 650px);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .lightning-glow {
+        position: absolute;
+        top: 15%;
+        right: 4%;
+        width: 55%;
+        height: 60%;
+        border-radius: 50%;
+        background: rgb(56 189 248 / 22%);
+        filter: blur(70px);
+        animation: sky-pulse 13s ease-in-out infinite;
+      }
+
+      .lightning-bolt {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: auto;
+        mix-blend-mode: screen;
+        opacity: 0.24;
+        filter: drop-shadow(0 0 24px rgb(56 189 248 / 55%));
+        animation: lightningFlash 8s ease-in-out infinite;
+      }
+
+      .site-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgb(226 232 240 / 25%);
+        color: #cbd5e1;
+        font-size: 0.72rem;
+      }
+
+      .site-footer a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        color: #bae6fd;
+      }
+
+      .reveal {
+        transform: translateY(18px);
+        transition:
+          opacity 600ms var(--ease-premium),
+          transform 700ms var(--ease-enter);
+      }
+
+      .js-ready .reveal {
+        opacity: 0;
+      }
+
+      .js-ready .reveal.is-visible {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .delay-1 {
+        transition-delay: 100ms;
+      }
+
+      .delay-2 {
+        transition-delay: 200ms;
+      }
+
+      .delay-3 {
+        transition-delay: 300ms;
+      }
+
+      @keyframes cloud-drift {
+        0%,
+        100% {
+          transform: translate3d(0, var(--parallax-y, 0), 0);
+        }
+        50% {
+          transform: translate3d(-12px, calc(var(--parallax-y, 0px) - 8px), 0);
+        }
+      }
+
+      @keyframes sky-pulse {
+        0%,
+        92%,
+        100% {
+          opacity: 0.38;
+          transform: scale(0.92);
+        }
+        94% {
+          opacity: 0.8;
+          transform: scale(1.04);
+        }
+      }
+
+      @keyframes lightningFlash {
+        0%,
+        96%,
+        100% {
+          opacity: 0.2;
+        }
+        97% {
+          opacity: 0.68;
+        }
+        98% {
+          opacity: 0.28;
+        }
+      }
+
+      @media (min-width: 700px) {
+        .hero-layout {
+          grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
+        }
+
+        .about-grid {
+          grid-template-columns: minmax(12rem, 0.8fr) minmax(22rem, 1.2fr);
+        }
+
+        .projects-zone {
+          padding-top: calc(var(--space-section) + 5rem);
+        }
+
+        .project-intro {
+          flex-direction: row;
+          align-items: end;
+          justify-content: space-between;
+        }
+
+        .project-row {
+          grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.3fr);
+          align-items: center;
+          gap: clamp(1.5rem, 3vw, 3rem);
+          padding-block: 2.5rem;
+        }
+
+        .skills-layout {
+          grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+        }
+
+        .cert-list li {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: start;
+          gap: 0.35rem 1rem;
+        }
+
+        .cert-detail,
+        .cert-state {
+          grid-column: 1 / -1;
+        }
+
+        .site-footer {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      @media (max-width: 699px) {
+        .content-wrap {
+          width: min(100% - 2rem, 76rem);
+        }
+
+        .site-header .content-wrap {
+          align-items: flex-start;
+        }
+
+        .site-header nav {
+          width: 100%;
+          justify-content: flex-start;
+          margin-left: -0.65rem;
+        }
+
+        .hero {
+          min-height: auto;
+          padding-block: 1.5rem 4rem;
+        }
+
+        .hero-layout {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 1rem;
+          min-height: 0;
+        }
+
+        .hero-copy {
+          width: 100%;
+          padding-top: 1rem;
+        }
+
+        .hero h1 {
+          font-size: clamp(3.35rem, 15vw, 5.2rem);
+        }
+
+        .hero-art {
+          min-height: 25rem;
+          margin-top: 0.5rem;
+        }
+
+        .hero-cloud {
+          top: -5%;
+          right: -24%;
+          width: 140%;
+        }
+
+        .hero-note {
+          margin-top: 2rem;
+        }
+
+        .cloud-bank-transition {
+          right: -28%;
+          bottom: -4rem;
+          width: 145vw;
+        }
+
+        .projects-zone {
+          padding-top: calc(var(--space-section) + 2rem);
+        }
+
+        .project-row {
+          padding-block: 1.35rem;
+        }
+
+        .project-gallery-wrap {
+          gap: 0.5rem;
+        }
+
+        .gallery-controls {
+          gap: 0.4rem;
+        }
+
+        .gallery-arrow {
+          width: 44px;
+          min-height: 44px;
+        }
+
+        .lightning-scene {
+          top: 1%;
+          right: -36%;
+          width: 95vw;
+          opacity: 0.78;
+        }
+
+        .contact-inner {
+          padding-top: 8rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal,
+        .js-ready .reveal {
+          transform: none;
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-slate-950 focus:px-4 focus:py-3 focus:text-white"
+      href="#main"
+    >Lewati ke konten utama</a>
+
+    <main id="main" class="sky-canvas overflow-x-hidden">
+      <header class="site-header">
+        <div class="content-wrap flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-center">
+          <a class="brand-mark inline-flex items-center" href="#top" aria-label="Haqki Riki Ramadhan, beranda">
+            haqkiriki.dev
+          </a>
+          <nav class="flex flex-wrap items-center" aria-label="Navigasi utama">
+            <a class="nav-link" href="#about">Tentang</a>
+            <a class="nav-link" href="#projects">Karya</a>
+            <a class="nav-link" href="#skills">Keahlian</a>
+            <a class="nav-link" href="#contact">Kontak</a>
+          </nav>
+        </div>
+      </header>
+
+      <section id="top" class="hero" aria-labelledby="hero-title">
+        <div class="content-wrap hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow mono">Portofolio · 2026</p>
+            <h1 id="hero-title">Haqki Riki <span>Ramadhan.</span></h1>
+            <p class="hero-role">Information Systems Student | Web Developer &amp; IT Support Enthusiast</p>
+            <p class="hero-bio">
+              Mahasiswa Sistem Informasi (IPK 3.73) dengan background TKJ SMK Prisma Depok.
+              Antusias membangun aplikasi web yang fungsional dan memecahkan masalah teknis.
+            </p>
+            <div class="hero-actions">
+              <a class="action-link action-primary" href="assets/cv/CV-Haqki-Riki-Ramadhan.pdf" target="_blank" rel="noopener noreferrer">
+                Download CV <span aria-hidden="true">↗</span>
+              </a>
+              <a class="action-link action-secondary" href="#contact">Let's Connect <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="hero-note mono"><span>Depok, Indonesia</span><span aria-hidden="true"></span></p>
+          </div>
+          <div class="hero-art" aria-label="Potret dan langit cerah" role="group">
+            <div class="hero-cloud" aria-hidden="true">
+              <img
+                class="cloud-fluffy"
+                src="assets/img/cloud-fluffy.png"
+                alt=""
+                fetchpriority="high"
+              >
+            </div>
+            <figure class="portrait-frame aspect-[3/4] w-[280px] rounded-2xl sm:w-[320px]">
+              <img src="assets/img/haqki.jpeg" alt="Potret Haqki Riki Ramadhan" fetchpriority="high">
+              <figcaption class="portrait-caption">
+                <span class="mono">Haqki Riki Ramadhan</span>
+                <span>haqkiriki.dev</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section about-zone" aria-labelledby="about-title">
+        <div class="content-wrap about-grid">
+          <div class="reveal">
+            <p class="section-label mono"><span class="number">01</span><span class="rule"></span>Tentang saya</p>
+            <h2 id="about-title" class="section-title">Belajar sistem. Membangun solusi.</h2>
+          </div>
+          <div class="about-copy reveal delay-1">
+            <p>
+              Mahasiswa Sistem Informasi (IPK 3.73) dengan background TKJ SMK Prisma Depok.
+              Antusias membangun aplikasi web yang fungsional dan memecahkan masalah teknis.
+            </p>
+            <p>
+              Saya menikmati proses dari memahami kebutuhan sampai merangkai solusi yang
+              benar-benar bisa dipakai di web maupun di lingkungan IT sehari-hari.
+            </p>
+            <div class="about-facts" aria-label="Fokus dan latar belakang">
+              <span class="micro-badge">Sistem Informasi</span>
+              <span class="micro-badge">IPK 3.73</span>
+              <span class="micro-badge">Teknik Komputer &amp; Jaringan</span>
+            </div>
+          </div>
+        </div>
+        <img
+          class="cloud-bank-transition"
+          src="assets/img/cloud-bank.png"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+        >
+      </section>
+
+      <section id="projects" class="section projects-zone" aria-labelledby="projects-title">
+        <img class="storm-edge" src="assets/img/cloud-storm.png" alt="" aria-hidden="true" loading="lazy">
+        <div class="content-wrap">
+          <div class="project-intro reveal">
+            <div>
+              <p class="section-label mono"><span class="number">02</span><span class="rule"></span>Karya pilihan</p>
+              <h2 id="projects-title" class="section-title">Masalah nyata, jejak digital.</h2>
+            </div>
+            <p>
+              Beberapa hal yang saya bangun, teliti, dan rawat. Setiap proyek berangkat dari
+              kebutuhan yang berbeda.
+            </p>
+          </div>
+
+          <ol class="project-list">
+            <li class="project-row reveal">
+              <div class="project-details">
+                <span class="project-index mono">01 / 03</span>
+                <h3>Web App Manajemen RT</h3>
+                <p>Digitalisasi administrasi dan data warga RT dengan alur yang lebih tertata.</p>
+                <div class="project-meta">
+                  <span class="status-badge">Team Project</span>
+                  <span class="tech-label mono">Laravel · MySQL</span>
+                </div>
+                <p class="gallery-hint mono">← Geser untuk lihat galeri →</p>
+              </div>
+              <div class="project-gallery-wrap">
+                <div
+                  id="gallery-rt"
+                  class="project-gallery flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3"
+                  role="region"
+                  aria-roledescription="carousel"
+                  aria-label="Galeri gambar: Web App Manajemen RT"
+                  tabindex="0"
+                >
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/rt1.png" alt="Placeholder tampilan Web App Manajemen RT, gambar 1" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/rt2.png" alt="Placeholder tampilan Web App Manajemen RT, gambar 2" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/rt3.png" alt="Placeholder tampilan Web App Manajemen RT, gambar 3" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/rt4.png" alt="Placeholder tampilan Web App Manajemen RT, gambar 4" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/rt5.png" alt="Placeholder tampilan Web App Manajemen RT, gambar 5" loading="lazy" decoding="async">
+                </div>
+                <div class="gallery-controls" role="group" aria-label="Navigasi galeri Web App Manajemen RT">
+                  <button class="gallery-arrow" type="button" data-gallery-direction="-1" aria-label="Gambar sebelumnya" aria-controls="gallery-rt" disabled><span aria-hidden="true">←</span></button>
+                  <button class="gallery-arrow" type="button" data-gallery-direction="1" aria-label="Gambar berikutnya" aria-controls="gallery-rt"><span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="project-row reveal delay-1">
+              <div class="project-details">
+                <span class="project-index mono">02 / 03</span>
+                <h3>Skrining Kesehatan Mental</h3>
+                <p>
+                  Penelitian di Puskesmas Sawangan menggunakan metode SRQ-20 dan
+                  Certainty Factor.
+                </p>
+                <div class="project-meta">
+                  <span class="status-badge">On-going Skripsi</span>
+                  <span class="tech-label mono">SRQ-20 · Certainty Factor</span>
+                </div>
+                <p class="gallery-hint mono">← Geser untuk lihat galeri →</p>
+              </div>
+              <div class="project-gallery-wrap">
+                <div
+                  id="gallery-screening"
+                  class="project-gallery flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3"
+                  role="region"
+                  aria-roledescription="carousel"
+                  aria-label="Galeri gambar: Skrining Kesehatan Mental"
+                  tabindex="0"
+                >
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/skrining1.png" alt="Placeholder tampilan proyek skrining kesehatan mental, gambar 1" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/skrining2.png" alt="Placeholder tampilan proyek skrining kesehatan mental, gambar 2" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/skrining3.png" alt="Placeholder tampilan proyek skrining kesehatan mental, gambar 3" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/skrining4.png" alt="Placeholder tampilan proyek skrining kesehatan mental, gambar 4" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/skrining5.png" alt="Placeholder tampilan proyek skrining kesehatan mental, gambar 5" loading="lazy" decoding="async">
+                </div>
+                <div class="gallery-controls" role="group" aria-label="Navigasi galeri Skrining Kesehatan Mental">
+                  <button class="gallery-arrow" type="button" data-gallery-direction="-1" aria-label="Gambar sebelumnya" aria-controls="gallery-screening" disabled><span aria-hidden="true">←</span></button>
+                  <button class="gallery-arrow" type="button" data-gallery-direction="1" aria-label="Gambar berikutnya" aria-controls="gallery-screening"><span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="project-row reveal delay-2">
+              <div class="project-details">
+                <span class="project-index mono">03 / 03</span>
+                <h3>Warung Jajan Depok</h3>
+                <p>Website katalog dan manajemen konten jajanan lokal di Blogger.</p>
+                <div class="project-meta">
+                  <span class="status-badge">Live Project</span>
+                  <span class="tech-label mono">Blogger</span>
+                </div>
+                <p class="gallery-hint mono">← Geser untuk lihat galeri →</p>
+              </div>
+              <div class="project-gallery-wrap">
+                <div
+                  id="gallery-warung"
+                  class="project-gallery flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3"
+                  role="region"
+                  aria-roledescription="carousel"
+                  aria-label="Galeri gambar: Warung Jajan Depok"
+                  tabindex="0"
+                >
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/warseli.png" alt="Placeholder tampilan Warung Jajan Depok, gambar 1" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/warseli2.png" alt="Placeholder tampilan Warung Jajan Depok, gambar 2" loading="lazy" decoding="async">
+                  <img class="aspect-video w-[280px] shrink-0 snap-start rounded-xl border border-white/10 object-cover shadow-lg transition-transform hover:scale-[1.02] sm:w-[340px]" src="assets/img/warseli3.png" alt="Placeholder tampilan Warung Jajan Depok, gambar 3" loading="lazy" decoding="async">
+                </div>
+                <div class="gallery-controls" role="group" aria-label="Navigasi galeri Warung Jajan Depok">
+                  <button class="gallery-arrow" type="button" data-gallery-direction="-1" aria-label="Gambar sebelumnya" aria-controls="gallery-warung" disabled><span aria-hidden="true">←</span></button>
+                  <button class="gallery-arrow" type="button" data-gallery-direction="1" aria-label="Gambar berikutnya" aria-controls="gallery-warung"><span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="skills" class="section skills-zone" aria-labelledby="skills-title">
+        <img class="storm-veil" src="assets/img/cloud-storm.png" alt="" aria-hidden="true" loading="lazy">
+        <div class="content-wrap">
+          <div class="reveal">
+            <p class="section-label mono"><span class="number">03</span><span class="rule"></span>Toolkit &amp; pembelajaran</p>
+            <h2 id="skills-title" class="section-title">Alat untuk merakit ide.</h2>
+          </div>
+          <div class="skills-layout">
+            <div class="skills-block reveal delay-1">
+              <h3 class="mono">Skills</h3>
+              <ul class="skill-list" aria-label="Daftar keahlian">
+                <li class="micro-badge">HTML</li>
+                <li class="micro-badge">CSS</li>
+                <li class="micro-badge">JavaScript</li>
+                <li class="micro-badge">PHP</li>
+                <li class="micro-badge">Laravel</li>
+                <li class="micro-badge">MySQL</li>
+                <li class="micro-badge">Python <span class="ml-1 text-slate-300">(Jupyter for Data Analysis)</span></li>
+                <li class="micro-badge">Blogger</li>
+              </ul>
+            </div>
+
+            <div class="certifications-block reveal delay-2">
+              <h3 class="mono">Certifications</h3>
+              <ul class="cert-list">
+                <li>
+                  <span class="cert-name">BNSP (Garuda) — Analisis Sistem</span>
+                  <span class="cert-detail">Skema LSP37</span>
+                  <span class="cert-state">Sertifikat dalam proses penerbitan</span>
+                </li>
+                <li>
+                  <span class="cert-name">Cisco CCNA</span>
+                </li>
+                <li>
+                  <span class="cert-name">Dicoding</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-zone" aria-labelledby="contact-title">
+        <div class="lightning-scene" aria-hidden="true">
+          <div class="lightning-glow"></div>
+          <img
+            class="lightning-bolt"
+            src="assets/img/lightning-bolt.png"
+            alt=""
+            loading="lazy"
+          >
+        </div>
+        <div class="content-wrap contact-inner">
+          <div class="reveal">
+            <p class="section-label mono"><span class="number">04</span><span class="rule"></span>Langkah berikutnya</p>
+            <h2 id="contact-title" class="section-title contact-title">Cuaca bagus untuk mulai sesuatu.</h2>
+            <p class="contact-copy">
+              Terbuka untuk kolaborasi, peluang entry-level, atau internship di bidang
+              IT Support dan Web Developer. Mari mulai percakapan.
+            </p>
+            <div class="contact-actions">
+              <a class="contact-cta" href="https://wa.me/6282111727317" target="_blank" rel="noopener noreferrer">
+                Connect on WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+              <a class="contact-cta contact-cta-secondary" href="mailto:kidshaqi@gmail.com">
+                Email <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-links reveal delay-1" aria-label="Saluran kontak">
+            <a href="mailto:kidshaqi@gmail.com">kidshaqi@gmail.com ↗</a>
+            <a href="https://wa.me/6282111727317" target="_blank" rel="noopener noreferrer">
+              WhatsApp · +62 821-1172-7317 ↗
+            </a>
+            <span class="contact-placeholder">LinkedIn · profil segera ditautkan</span>
+            <a href="https://github.com/kidshaqi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+
+          <footer class="site-footer">
+            <span>© 2026 Haqki Riki Ramadhan.</span>
+            <a class="mono" href="#top">Kembali ke langit cerah ↑</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const revealItems = document.querySelectorAll(".reveal");
+        const galleries = document.querySelectorAll(".project-gallery");
+
+        if (!reduceMotion.matches && "IntersectionObserver" in window) {
+          document.documentElement.classList.add("js-ready");
+          const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
+          );
+          revealItems.forEach((item) => revealObserver.observe(item));
+        }
+
+        galleries.forEach((gallery) => {
+          const controls = gallery.parentElement.querySelectorAll("[data-gallery-direction]");
+          const updateControls = () => {
+            const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+            controls.forEach((button) => {
+              const direction = Number(button.dataset.galleryDirection);
+              button.disabled =
+                direction < 0 ? gallery.scrollLeft <= 1 : gallery.scrollLeft >= maxScroll - 1;
+            });
+          };
+
+          gallery.addEventListener("keydown", (event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            const direction = event.key === "ArrowRight" ? 1 : -1;
+            gallery.scrollBy({
+              left: direction * gallery.clientWidth * 0.85,
+              behavior: reduceMotion.matches ? "auto" : "smooth"
+            });
+          });
+
+          controls.forEach((button) => {
+            button.addEventListener("click", () => {
+              const direction = Number(button.dataset.galleryDirection);
+              gallery.scrollBy({
+                left: direction * gallery.clientWidth * 0.85,
+                behavior: reduceMotion.matches ? "auto" : "smooth"
+              });
+            });
+          });
+          gallery.addEventListener("scroll", updateControls, { passive: true });
+          window.addEventListener("resize", updateControls, { passive: true });
+          updateControls();
+        });
+
+        if (!reduceMotion.matches) {
+          const cloud = document.querySelector(".cloud-fluffy");
+          const hero = document.querySelector(".hero");
+          let scheduled = false;
+
+          window.addEventListener(
+            "scroll",
+            () => {
+              if (scheduled) return;
+              scheduled = true;
+              window.requestAnimationFrame(() => {
+                const heroScroll = Math.min(window.scrollY, hero.offsetHeight);
+                cloud.style.setProperty("--parallax-y", `${heroScroll * 0.035}px`);
+                scheduled = false;
+              });
+            },
+            { passive: true }
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
