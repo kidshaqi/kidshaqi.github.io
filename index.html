@@ -15,6 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     >
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       :root {
@@ -59,6 +60,10 @@
         font-size: 16px;
         line-height: 1.7;
         -webkit-font-smoothing: antialiased;
+      }
+
+      body.modal-open {
+        overflow: hidden;
       }
 
       a {
@@ -642,35 +647,283 @@
       }
 
       .cert-list {
+        display: grid;
+        gap: 0.75rem;
         margin: 0;
         padding: 0;
         list-style: none;
       }
 
       .cert-list li {
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
-        padding-block: 1.15rem;
-        border-top: 1px solid rgb(226 232 240 / 27%);
-      }
-
-      .cert-list li:last-child {
-        border-bottom: 1px solid rgb(226 232 240 / 27%);
+        min-width: 0;
       }
 
       .cert-name {
+        margin: 0;
+        color: #f8fafc;
+        font-size: 0.9rem;
         font-weight: 700;
+        line-height: 1.35;
       }
 
       .cert-detail {
-        color: #e2e8f0;
+        margin: 0.25rem 0 0;
+        color: #cbd5e1;
+        font-size: 0.72rem;
+        line-height: 1.5;
+      }
+
+      .cert-card {
+        display: grid;
+        grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.8rem;
+        min-height: 6rem;
+        padding: 0.85rem;
+        border: 1px solid rgb(226 232 240 / 16%);
+        border-radius: 1rem;
+        background: rgb(15 23 42 / 55%);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition:
+          border-color 180ms var(--ease-premium),
+          background-color 180ms var(--ease-premium),
+          transform 180ms var(--ease-enter);
+      }
+
+      .cert-card:hover {
+        transform: translateY(-2px);
+        border-color: rgb(186 230 253 / 38%);
+        background: rgb(15 23 42 / 72%);
+      }
+
+      .cert-thumb {
+        display: grid;
+        width: 3.75rem;
+        aspect-ratio: 1;
+        overflow: hidden;
+        place-items: center;
+        border: 1px solid rgb(226 232 240 / 12%);
+        border-radius: 0.7rem;
+        background: rgb(2 6 23 / 55%);
+      }
+
+      .cert-thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .cert-copy {
+        min-width: 0;
+      }
+
+      .cert-status,
+      .cert-count {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.18rem 0.55rem;
+        border: 1px solid rgb(186 230 253 / 28%);
+        border-radius: 999px;
+        color: #dbeafe;
+        font-size: 0.62rem;
+        font-weight: 600;
+        line-height: 1.5;
+        white-space: nowrap;
+      }
+
+      .cert-status {
+        grid-column: 2 / -1;
+        justify-self: start;
+        margin-top: -0.3rem;
+        border-color: rgb(250 204 21 / 32%);
+        color: #fde68a;
+      }
+
+      .cert-actions {
+        display: grid;
+        justify-items: end;
+        gap: 0.35rem;
+      }
+
+      .cert-open-button {
+        display: inline-flex;
+        min-height: 2.5rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.4rem 0.7rem;
+        border: 1px solid rgb(186 230 253 / 38%);
+        border-radius: 0.65rem;
+        background: rgb(56 189 248 / 10%);
+        color: #e0f2fe;
+        font: inherit;
+        font-size: 0.68rem;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          border-color 180ms var(--ease-premium),
+          background-color 180ms var(--ease-premium);
+      }
+
+      .cert-open-button:hover {
+        border-color: rgb(186 230 253 / 72%);
+        background: rgb(56 189 248 / 20%);
+      }
+
+      .certificate-dialog {
+        width: min(54rem, calc(100vw - 2rem));
+        max-width: none;
+        max-height: min(86vh, 52rem);
+        margin: auto;
+        padding: 0;
+        overflow: auto;
+        border: 1px solid rgb(226 232 240 / 18%);
+        border-radius: 1.15rem;
+        background: rgb(2 6 23 / 96%);
+        color: #f8fafc;
+        box-shadow: 0 24px 80px rgb(0 0 0 / 48%);
+        overscroll-behavior: contain;
+      }
+
+      .certificate-dialog::backdrop {
+        background: rgb(2 6 23 / 76%);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .certificate-dialog-panel {
+        padding: clamp(1.15rem, 3vw, 2rem);
+      }
+
+      .certificate-dialog-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .certificate-dialog-eyebrow {
+        margin: 0 0 0.35rem;
+        color: #bae6fd;
+        font-size: 0.68rem;
+      }
+
+      .certificate-dialog-title {
+        margin: 0;
+        font-size: clamp(1.35rem, 4vw, 1.8rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+      }
+
+      .certificate-dialog-description {
+        margin: 0.4rem 0 0;
+        color: #cbd5e1;
         font-size: 0.82rem;
       }
 
-      .cert-state {
-        color: #bae6fd;
-        font-size: 0.74rem;
+      .certificate-close {
+        display: grid;
+        width: 2.75rem;
+        min-width: 2.75rem;
+        height: 2.75rem;
+        place-items: center;
+        border: 1px solid rgb(226 232 240 / 20%);
+        border-radius: 0.75rem;
+        background: rgb(15 23 42 / 70%);
+        color: #f8fafc;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .certificate-close:hover {
+        background: rgb(51 65 85 / 85%);
+      }
+
+      .certificate-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+      }
+
+      .certificate-item {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid rgb(226 232 240 / 14%);
+        border-radius: 0.9rem;
+        background: rgb(15 23 42 / 70%);
+      }
+
+      .certificate-preview {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        background: rgb(30 41 59 / 80%);
+      }
+
+      .certificate-item-copy {
+        display: grid;
+        gap: 0.35rem;
+        padding: 1rem;
+      }
+
+      .certificate-item-title {
+        margin: 0;
+        color: #f8fafc;
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .certificate-item-issuer,
+      .certificate-item-description {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.76rem;
+        line-height: 1.5;
+      }
+
+      .certificate-item-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+
+      .certificate-link {
+        display: inline-flex;
+        min-height: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.45rem 0.75rem;
+        border: 1px solid rgb(186 230 253 / 30%);
+        border-radius: 0.65rem;
+        background: rgb(56 189 248 / 9%);
+        color: #e0f2fe;
+        font-size: 0.72rem;
+        font-weight: 700;
+        transition: background-color 180ms var(--ease-premium);
+      }
+
+      .certificate-link:hover {
+        background: rgb(56 189 248 / 20%);
+      }
+
+      .certificate-empty {
+        margin: 0;
+        padding: 1.5rem;
+        border: 1px dashed rgb(226 232 240 / 24%);
+        border-radius: 0.9rem;
+        color: #cbd5e1;
+        font-size: 0.85rem;
+        text-align: center;
       }
 
       .contact-zone {
@@ -923,16 +1176,8 @@
           grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
         }
 
-        .cert-list li {
-          display: grid;
-          grid-template-columns: 1fr auto;
-          align-items: start;
-          gap: 0.35rem 1rem;
-        }
-
-        .cert-detail,
-        .cert-state {
-          grid-column: 1 / -1;
+        .certificate-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .site-footer {
@@ -1010,6 +1255,25 @@
           gap: 0.5rem;
         }
 
+        .cert-card {
+          grid-template-columns: 3.25rem minmax(0, 1fr);
+          gap: 0.65rem;
+        }
+
+        .cert-thumb {
+          width: 3.25rem;
+        }
+
+        .cert-actions {
+          grid-column: 2;
+          justify-items: start;
+        }
+
+        .cert-status {
+          grid-column: 2;
+          margin-top: 0;
+        }
+
         .gallery-controls {
           gap: 0.4rem;
         }
@@ -1081,7 +1345,7 @@
             <h1 id="hero-title">Haqki Riki <span>Ramadhan.</span></h1>
             <p class="hero-role">Information Systems Student | Web Developer &amp; IT Support Enthusiast</p>
             <p class="hero-bio">
-              Mahasiswa Sistem Informasi (IPK 3.73) dengan background TKJ SMK Prisma Depok.
+              Mahasiswa Sistem Informasi (IPK 3.75) dengan background TKJ SMK Prisma Depok.
               Antusias membangun aplikasi web yang fungsional dan memecahkan masalah teknis.
             </p>
             <div class="hero-actions">
@@ -1120,7 +1384,7 @@
           </div>
           <div class="about-copy reveal delay-1">
             <p>
-              Mahasiswa Sistem Informasi (IPK 3.73) dengan background TKJ SMK Prisma Depok.
+              Mahasiswa Sistem Informasi (IPK 3.75) dengan background TKJ SMK Prisma Depok.
               Antusias membangun aplikasi web yang fungsional dan memecahkan masalah teknis.
             </p>
             <p>
@@ -1129,7 +1393,7 @@
             </p>
             <div class="about-facts" aria-label="Fokus dan latar belakang">
               <span class="micro-badge">Sistem Informasi</span>
-              <span class="micro-badge">IPK 3.73</span>
+              <span class="micro-badge">IPK 3.75</span>
               <span class="micro-badge">Teknik Komputer &amp; Jaringan</span>
             </div>
           </div>
@@ -1270,36 +1534,121 @@
             <div class="skills-block reveal delay-1">
               <h3 class="mono">Skills</h3>
               <ul class="skill-list" aria-label="Daftar keahlian">
-                <li class="micro-badge">HTML</li>
-                <li class="micro-badge">CSS</li>
-                <li class="micro-badge">JavaScript</li>
-                <li class="micro-badge">PHP</li>
-                <li class="micro-badge">Laravel</li>
-                <li class="micro-badge">MySQL</li>
-                <li class="micro-badge">Python <span class="ml-1 text-slate-300">(Jupyter for Data Analysis)</span></li>
-                <li class="micro-badge">Blogger</li>
+                <li class="micro-badge gap-2">
+                  <i class="devicon-html5-plain colored text-lg" aria-hidden="true"></i> HTML
+                </li>
+                <li class="micro-badge gap-2">
+                  <i class="devicon-css3-plain colored text-lg" aria-hidden="true"></i> CSS
+                </li>
+                <li class="micro-badge gap-2">
+                  <i class="devicon-javascript-plain colored text-lg" aria-hidden="true"></i> JavaScript
+                </li>
+                <li class="micro-badge gap-2">
+                  <i class="devicon-php-plain colored text-lg" aria-hidden="true"></i> PHP
+                </li>
+                <li class="micro-badge gap-2">
+                  <i class="devicon-laravel-original colored text-lg" aria-hidden="true"></i> Laravel
+                </li>
+                <li class="micro-badge gap-2">
+                  <i class="devicon-mysql-original colored text-lg" aria-hidden="true"></i> MySQL
+                </li>
+                <li class="micro-badge gap-2">
+                  <i class="devicon-python-plain colored text-lg" aria-hidden="true"></i> Python <span class="ml-0.5 text-slate-300">(Jupyter for Data Analysis)</span>
+                </li>
+                <li class="micro-badge gap-2">
+                  <i class="devicon-blogger-plain colored text-lg" aria-hidden="true"></i> Blogger
+                </li>
               </ul>
             </div>
 
             <div class="certifications-block reveal delay-2">
               <h3 class="mono">Certifications</h3>
-              <ul class="cert-list">
+              <ul class="cert-list" aria-label="Kelompok sertifikasi">
                 <li>
-                  <span class="cert-name">BNSP (Garuda) — Analisis Sistem</span>
-                  <span class="cert-detail">Skema LSP37</span>
-                  <span class="cert-state">Sertifikat dalam proses penerbitan</span>
+                  <article class="cert-card">
+                    <span class="cert-thumb" aria-hidden="true">
+                      <img src="assets/img/cert-placeholder.webp" alt="" loading="lazy">
+                    </span>
+                    <div class="cert-copy">
+                      <h4 class="cert-name">BNSP (Garuda) — Analisis Sistem</h4>
+                      <p class="cert-detail">Skema LSP37</p>
+                    </div>
+                    <span class="cert-status" role="status">Dalam proses penerbitan</span>
+                  </article>
                 </li>
                 <li>
-                  <span class="cert-name">Cisco CCNA</span>
+                  <article class="cert-card">
+                    <span class="cert-thumb" aria-hidden="true">
+                      <img src="assets/img/cert-placeholder.webp" alt="" loading="lazy">
+                    </span>
+                    <div class="cert-copy">
+                      <h4 class="cert-name">Cisco CCNA</h4>
+                      <p class="cert-detail">Sertifikasi Jaringan</p>
+                    </div>
+                    <div class="cert-actions">
+                      <span class="cert-count" data-certificate-count="cisco">3 Sertifikat</span>
+                      <button
+                        class="cert-open-button"
+                        type="button"
+                        data-certificate-category="cisco"
+                        aria-haspopup="dialog"
+                        aria-controls="certificate-dialog"
+                        aria-expanded="false"
+                      >Lihat Semua</button>
+                    </div>
+                  </article>
                 </li>
                 <li>
-                  <span class="cert-name">Dicoding</span>
+                  <article class="cert-card">
+                    <span class="cert-thumb" aria-hidden="true">
+                      <img src="assets/img/cert-placeholder.webp" alt="" loading="lazy">
+                    </span>
+                    <div class="cert-copy">
+                      <h4 class="cert-name">Dicoding</h4>
+                      <p class="cert-detail">Sertifikasi Web &amp; Pemrograman</p>
+                    </div>
+                    <div class="cert-actions">
+                      <span class="cert-count" data-certificate-count="dicoding">0 Sertifikat</span>
+                      <button
+                        class="cert-open-button"
+                        type="button"
+                        data-certificate-category="dicoding"
+                        aria-haspopup="dialog"
+                        aria-controls="certificate-dialog"
+                        aria-expanded="false"
+                      >Lihat Semua</button>
+                    </div>
+                  </article>
                 </li>
               </ul>
             </div>
           </div>
         </div>
       </section>
+
+      <dialog
+        id="certificate-dialog"
+        class="certificate-dialog"
+        aria-labelledby="certificate-dialog-title"
+        aria-describedby="certificate-dialog-description"
+      >
+        <div class="certificate-dialog-panel">
+          <header class="certificate-dialog-header">
+            <div>
+              <p class="certificate-dialog-eyebrow mono">Koleksi sertifikat</p>
+              <h2 class="certificate-dialog-title" id="certificate-dialog-title">Sertifikasi</h2>
+              <p class="certificate-dialog-description" id="certificate-dialog-description"></p>
+            </div>
+            <button class="certificate-close" type="button" aria-label="Tutup galeri sertifikat">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </header>
+          <div class="certificate-grid" id="certificate-grid" aria-live="polite"></div>
+          <p class="certificate-empty" id="certificate-empty" hidden>
+            Belum ada sertifikat pada kategori ini. Tambahkan item pada data sertifikat di script halaman.
+          </p>
+        </div>
+      </dialog>
 
       <section id="contact" class="section contact-zone" aria-labelledby="contact-title">
         <div class="lightning-scene" aria-hidden="true">
@@ -1401,6 +1750,226 @@
           gallery.addEventListener("scroll", updateControls, { passive: true });
           window.addEventListener("resize", updateControls, { passive: true });
           updateControls();
+        });
+
+        const certificatePreview = "assets/img/cert-placeholder.webp";
+        const certificateCollections = {
+        cisco: {
+            title: "Cisco CCNA",
+            description: "Sertifikasi Jaringan",
+            items: [
+              {
+                title: "CCNA Cisco Internasional",
+                issuer: "Cisco Networking Academy",
+                description: "Sertifikat Internasional",
+                preview: "assets/img/certs/CCNA CISCO Internasional.webp",
+                full: "assets/certificates/CCNA CISCO Internasional.pdf",
+                download: "assets/certificates/CCNA CISCO Internasional.pdf"
+              },
+              {
+                title: "CCNA Cisco LPKKS",
+                issuer: "LPKKS",
+                description: "Sertifikat Pelatihan / Pendamping",
+                preview: "assets/img/certs/CCNA Cisco LPKKS.webp",
+                full: "assets/certificates/CCNA Cisco LPKKS.pdf",
+                download: "assets/certificates/CCNA Cisco LPKKS.pdf"
+              },
+              {
+                title: "CCNA SRWE Kredensia",
+                issuer: "Kredensial Kampus",
+                description: "Sertifikat Switching, Routing, and Wireless Essentials",
+                preview: "assets/img/certs/CNNA SRWE Krendensia.webp",
+                full: "assets/certificates/CNNA SRWE Krendensia.pdf",
+                download: "assets/certificates/CNNA SRWE Krendensia.pdf"
+              }
+            ]
+          },
+          dicoding: {
+            title: "Dicoding",
+            description: "Sertifikasi Web & Pemrograman",
+            items: [
+              {
+                title: "AI Praktis untuk Produktivitas",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/AI Praktis untuk Produktivitas.webp",
+                full: "assets/certificates/AI Praktis untuk Produktivitas.pdf",
+                download: "assets/certificates/AI Praktis untuk Produktivitas.pdf"
+              },
+              {
+                title: "Belajar Dasar AI",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/Belajar Dasar AI.webp",
+                full: "assets/certificates/Belajar Dasar AI.pdf",
+                download: "assets/certificates/Belajar Dasar AI.pdf"
+              },
+              {
+                title: "Belajar Dasar Data Science",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/Belajar Dasar Data Science.webp",
+                full: "assets/certificates/Belajar Dasar Data Science.pdf",
+                download: "assets/certificates/Belajar Dasar Data Science.pdf"
+              },
+              {
+                title: "Belajar Dasar Pemrograman JavaScript",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/Belajar Dasar Pemrograman JavaScript.webp",
+                full: "assets/certificates/Belajar Dasar Pemrograman JavaScript.pdf",
+                download: "assets/certificates/Belajar Dasar Pemrograman JavaScript.pdf"
+              },
+              {
+                title: "Belajar Dasar Pemrograman Web",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/Belajar Dasar Pemrograman Web.webp",
+                full: "assets/certificates/Belajar Dasar Pemrograman Web.pdf",
+                download: "assets/certificates/Belajar Dasar Pemrograman Web.pdf"
+              },
+              {
+                title: "Belajar Machine Learning untuk Pemula",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/Belajar Machine Learning untuk Pemula.webp",
+                full: "assets/certificates/Belajar Machine Learning untuk Pemula.pdf",
+                download: "assets/certificates/Belajar Machine Learning untuk Pemula.pdf"
+              },
+              {
+                title: "Belajar Membuat Front-End Web untuk Pemula",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/Belajar Membuat Front-End Web untuk Pemula.webp",
+                full: "assets/certificates/Belajar Membuat Front-End Web untuk Pemula.pdf",
+                download: "assets/certificates/Belajar Membuat Front-End Web untuk Pemula.pdf"
+              },
+              {
+                title: "Belajar Penggunaan Generative AI",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/Belajar Penggunaan Generative AI.webp",
+                full: "assets/certificates/Belajar Penggunaan Generative AI.pdf",
+                download: "assets/certificates/Belajar Penggunaan Generative AI.pdf"
+              },
+              {
+                title: "Memulai Pemrograman dengan Python",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/Memulai Pemrograman dengan Python.webp",
+                full: "assets/certificates/Memulai Pemrograman dengan Python.pdf",
+                download: "assets/certificates/Memulai Pemrograman dengan Python.pdf"
+              },
+              {
+                title: "Prompt Engineering untuk Software Developer",
+                issuer: "Dicoding Indonesia",
+                description: "Sertifikat Kelulusan",
+                preview: "assets/img/certs/Prompt Engineering untuk Software Developer.webp",
+                full: "assets/certificates/Prompt Engineering untuk Software Developer.pdf",
+                download: "assets/certificates/Prompt Engineering untuk Software Developer.pdf"
+              }
+            ]
+          }
+        };
+        const certificateDialog = document.querySelector("#certificate-dialog");
+        const certificateGrid = document.querySelector("#certificate-grid");
+        const certificateTitle = document.querySelector("#certificate-dialog-title");
+        const certificateDescription = document.querySelector("#certificate-dialog-description");
+        const certificateEmpty = document.querySelector("#certificate-empty");
+        const certificateClose = certificateDialog.querySelector(".certificate-close");
+        let certificateTrigger;
+
+        const createCertificateLink = (label, href, shouldDownload = false) => {
+          const link = document.createElement("a");
+          link.className = "certificate-link";
+          link.href = href;
+          link.textContent = label;
+          if (shouldDownload) {
+            link.download = "";
+          } else {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          }
+          return link;
+        };
+
+        const renderCertificate = (item) => {
+          const card = document.createElement("article");
+          card.className = "certificate-item";
+
+          const preview = document.createElement("img");
+          preview.className = "certificate-preview";
+          preview.src = item.preview;
+          preview.alt = `Pratinjau sertifikat: ${item.title}`;
+          preview.loading = "lazy";
+          card.append(preview);
+
+          const copy = document.createElement("div");
+          copy.className = "certificate-item-copy";
+
+          const title = document.createElement("h3");
+          title.className = "certificate-item-title";
+          title.textContent = item.title;
+
+          const issuer = document.createElement("p");
+          issuer.className = "certificate-item-issuer";
+          issuer.textContent = item.issuer;
+
+          const description = document.createElement("p");
+          description.className = "certificate-item-description";
+          description.textContent = item.description;
+
+          const actions = document.createElement("div");
+          actions.className = "certificate-item-actions";
+          actions.append(
+            createCertificateLink("Lihat Full", item.full),
+            createCertificateLink("Unduh PDF", item.download, true)
+          );
+          copy.append(title, issuer, description, actions);
+          card.append(copy);
+          return card;
+        };
+
+        document.querySelectorAll("[data-certificate-category]").forEach((button) => {
+          const category = certificateCollections[button.dataset.certificateCategory];
+          const count = category.items.length;
+          const countBadge = document.querySelector(
+            `[data-certificate-count="${button.dataset.certificateCategory}"]`
+          );
+          countBadge.textContent = `${count} Sertifikat`;
+          if (button.dataset.certificateCategory === "cisco") {
+            button.textContent = `Lihat Semua`;
+          }
+
+          button.addEventListener("click", () => {
+            certificateTrigger = button;
+            certificateTitle.textContent = category.title;
+            certificateDescription.textContent = category.description;
+            certificateGrid.replaceChildren(...category.items.map(renderCertificate));
+            certificateEmpty.hidden = category.items.length > 0;
+            button.setAttribute("aria-expanded", "true");
+            document.body.classList.add("modal-open");
+            certificateDialog.showModal();
+            certificateClose.focus();
+          });
+        });
+
+        certificateClose.addEventListener("click", () => certificateDialog.close());
+        certificateDialog.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            certificateDialog.close();
+          }
+        });
+        certificateDialog.addEventListener("click", (event) => {
+          if (event.target === certificateDialog) certificateDialog.close();
+        });
+        certificateDialog.addEventListener("close", () => {
+          document.body.classList.remove("modal-open");
+          if (certificateTrigger) {
+            certificateTrigger.setAttribute("aria-expanded", "false");
+            certificateTrigger.focus();
+          }
         });
 
         if (!reduceMotion.matches) {
